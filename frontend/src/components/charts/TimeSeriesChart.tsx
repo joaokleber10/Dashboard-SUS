@@ -51,7 +51,11 @@ export default function TimeSeriesChart({ filtros, ativo = true }: { filtros: Fi
       {q.isPending && <div className="skeleton alto" />}
       {q.data && q.data.series.length === 0 && <p className="vazio">Nenhum dado para os filtros selecionados.</p>}
       {ativo && q.data && q.data.series.length > 0 && (
-        <div className={q.isFetching ? "grafico atualizando" : "grafico"}>
+        <div
+          className={q.isFetching ? "grafico atualizando" : "grafico"}
+          role="group"
+          aria-label="Gráfico de evolução mensal de internações; valores em número de internações"
+        >
           <ResponsiveContainer width="100%" height={340}>
             <LineChart data={dados} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />

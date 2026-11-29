@@ -56,35 +56,40 @@ export default function AgePyramid({ filtros, ativo = true }: { filtros: Filtros
       )}
       {ativo && q.data && !vazio && (
         <div className={q.isFetching ? "grafico atualizando" : "grafico"}>
-          <ResponsiveContainer width="100%" height={340}>
-            <BarChart
-              data={dados}
-              layout="vertical"
-              stackOffset="sign"
-              margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="var(--borda)"
-                horizontal={false}
-              />
-              <XAxis
-                type="number"
-                domain={[-limite, limite]}
-                tickFormatter={(v: number) => nf.format(Math.abs(v))}
-              />
-              <YAxis type="category" dataKey="faixa" width={56} />
-              <Tooltip
-                formatter={(valor: number, nome: string) => [
-                  nf.format(Math.abs(valor)),
-                  nome,
-                ]}
-              />
-              <Legend />
-              <Bar dataKey="Masculino" stackId="piramide" fill="var(--chart-primary)" />
-              <Bar dataKey="Feminino" stackId="piramide" fill="var(--chart-secondary)" />
-            </BarChart>
-          </ResponsiveContainer>
+          <div
+            role="group"
+            aria-label="Pirâmide de internações por faixa etária e sexo; valores absolutos"
+          >
+            <ResponsiveContainer width="100%" height={340}>
+              <BarChart
+                data={dados}
+                layout="vertical"
+                stackOffset="sign"
+                margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="var(--borda)"
+                  horizontal={false}
+                />
+                <XAxis
+                  type="number"
+                  domain={[-limite, limite]}
+                  tickFormatter={(v: number) => nf.format(Math.abs(v))}
+                />
+                <YAxis type="category" dataKey="faixa" width={56} />
+                <Tooltip
+                  formatter={(valor: number, nome: string) => [
+                    nf.format(Math.abs(valor)),
+                    nome,
+                  ]}
+                />
+                <Legend />
+                <Bar dataKey="Masculino" stackId="piramide" fill="var(--chart-primary)" />
+                <Bar dataKey="Feminino" stackId="piramide" fill="var(--chart-secondary)" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
 
           <div className="age-summary">
             <span className="age-summary-titulo">

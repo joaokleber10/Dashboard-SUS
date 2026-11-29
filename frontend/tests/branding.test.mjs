@@ -22,6 +22,7 @@ async function carregarTs(caminho) {
 }
 
 const css = await readFile(new URL("../src/styles/brand.css", import.meta.url), "utf8");
+const cssComponentes = await readFile(new URL("../src/styles/brand-components.css", import.meta.url), "utf8");
 const variaveis = (bloco) => Object.fromEntries(
   [...bloco.matchAll(/(--[a-z-]+):\s*(#[a-f0-9]{6})/gi)].map((m) => [m[1], m[2]]),
 );
@@ -55,6 +56,9 @@ for (const [nome, tokens] of [["claro", claro], ["escuro", escuro]]) {
       ["--texto", "--bg"], ["--texto", "--superficie"],
       ["--suave", "--superficie"], ["--suave", "--superficie-alt"],
       ["--acao-texto", "--acao-bg"], ["--azul", "--superficie"],
+      ["--selo-texto", "--selo-bg"],
+      ["--laranja", "--superficie"], ["--verde", "--superficie"],
+      ["--amarelo", "--superficie"], ["--erro", "--superficie"],
     ], 4.5);
   });
   test(`Tema ${nome}: campos e gráficos têm contraste mínimo de 3:1`, () => {
@@ -76,7 +80,13 @@ test("Sidebar mantém texto legível e seleção com borda de contraste", () => 
 });
 
 test("Legenda e extremos do mapa usam os mesmos tokens", () => {
-  assert.match(css, /linear-gradient\(to right, var\(--chart-map-start\), var\(--chart-map-end\)\)/);
+  assert.match(cssComponentes, /linear-gradient\(to right, var\(--chart-map-start\), var\(--chart-map-end\)\)/);
+  for (const tokens of [claro, escuro]) {
+    const inicio = tokens["--chart-map-start"].slice(1).match(/../g).map((x) => parseInt(x, 16));
+    const fim = tokens["--chart-map-end"].slice(1).match(/../g).map((x) => parseInt(x, 16));
+    assert.ok(inicio.every((canal) => canal >= 245), "A escala deve começar em branco nos dois temas");
+    assert.ok(fim[0] > fim[1] && fim[0] > fim[2], "A escala deve terminar em vermelho nos dois temas");
+  }
 });
 
 test("Brasão existente permanece disponível com suas proporções originais", async () => {

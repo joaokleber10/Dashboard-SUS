@@ -138,10 +138,10 @@ export default function MunicipiosMapa({ meta, filtros, onChange, ativo = true }
         <div className={dados.isFetching ? "mapa atualizando" : "mapa"}>
           <svg
             viewBox={`0 0 ${forma.largura} ${forma.altura}`}
-            role="img"
+            role="group"
             aria-label={`Mapa de municípios de ${uf}`}
           >
-            {forma.caminhos.map((c) => {
+            {forma.caminhos.map((c, indice) => {
               const item = porCodigo.get(c.codigo);
               const ativo = filtros.municipio === c.codigo;
               const foco = focoCodigo === c.codigo;
@@ -151,6 +151,10 @@ export default function MunicipiosMapa({ meta, filtros, onChange, ativo = true }
                   d={c.d}
                   fill={cor(item?.[metrica], max)}
                   className={`muni${ativo ? " ativo" : ""}${foco ? " foco" : ""}`}
+                  role="button"
+                  tabIndex={ativo || (!filtros.municipio && indice === 0) ? 0 : -1}
+                  aria-label={`${item?.nome ?? `Município ${c.codigo}`}. ${METRICAS.find((m) => m.id === metrica)?.nome}: ${nf.format(item?.[metrica] ?? 0)}${metrica === "taxa_mortalidade" ? "%" : ""}${item ? "" : ", sem dados"}${ativo ? ", selecionado" : ""}`}
+                  onFocus={() => setDica(item ?? null)}
                   onMouseEnter={() =>
                     setDica(
                       item ?? {
@@ -167,6 +171,21 @@ export default function MunicipiosMapa({ meta, filtros, onChange, ativo = true }
                   }
                   onMouseLeave={() => setDica(null)}
                   onClick={() => selecionar(c.codigo)}
+                  onKeyDown={(event) => {
+                    const caminhos = event.currentTarget.parentElement?.querySelectorAll<SVGPathElement>("path[role='button']");
+                    const atual = caminhos ? Array.from(caminhos).indexOf(event.currentTarget) : -1;
+                    if (caminhos && (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End")) {
+                      event.preventDefault();
+                      const proximo = event.key === "Home" ? 0 : event.key === "End" ? caminhos.length - 1 :
+                        (atual + (event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1) + caminhos.length) % caminhos.length;
+                      caminhos[proximo]?.focus();
+                      return;
+                    }
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      selecionar(c.codigo);
+                    }
+                  }}
                 />
               );
             })}

@@ -66,6 +66,7 @@ export default function MunicipiosTabela({ meta, filtros, onChange, ativo = true
         <h3>Municípios</h3>
         <input
           type="search"
+          aria-label="Buscar município por nome ou código"
           placeholder="Buscar município ou código"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
@@ -80,7 +81,7 @@ export default function MunicipiosTabela({ meta, filtros, onChange, ativo = true
         <div
           className={q.isFetching ? "tabela-wrap atualizando" : "tabela-wrap"}
         >
-          <table className="tabela">
+          <table className="tabela" aria-label="Municípios e indicadores de internação">
             <thead>
               <tr>
                 {COLUNAS.map((c) => (

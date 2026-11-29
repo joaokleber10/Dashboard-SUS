@@ -5,8 +5,14 @@ import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
 import "./styles/globals.css";
+import "./styles/globals-filters.css";
+import "./styles/globals-content.css";
+import "./styles/globals-municipios.css";
 import "./styles/dashboard.css";
 import "./styles/brand.css";
+import "./styles/brand-layout.css";
+import "./styles/brand-components.css";
+import "./styles/brand-responsive.css";
 
 // Configuracao compartilhada por todas as consultas do aplicativo.
 const queryClient = new QueryClient({

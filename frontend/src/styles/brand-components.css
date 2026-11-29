@@ -1,0 +1,310 @@
+.dashboard-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.painel-compacto {
+  padding: 16px 20px 4px;
+  border-radius: 10px;
+}
+
+.painel-compacto .painel-topo {
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.painel-compacto .painel-topo h2 {
+  font-size: 0.875rem;
+}
+
+.painel-descricao {
+  font-size: 0.75rem;
+}
+
+.filtros-basicos {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px 24px;
+}
+
+.filtros-basicos .grupo legend,
+.filtros-basicos .campo {
+  font-size: 0.75rem;
+}
+
+.filtros-basicos .datas input,
+.filtros-basicos .campo select {
+  min-height: 40px;
+}
+
+.filtros-basicos .atalhos {
+  margin-bottom: 0;
+}
+
+.filtros-basicos .atalhos button,
+.limpar-topo {
+  min-height: 32px;
+  font-size: 0.75rem;
+}
+
+.filtros-referencia {
+  font-size: 0.75rem;
+}
+
+.filtros-avancados > summary {
+  font-size: 0.75rem;
+}
+
+.filtros-avancados-conteudo {
+  padding-bottom: 16px;
+}
+
+.dashboard .active-filters-bar {
+  padding: 8px 12px;
+  background: transparent;
+  border-color: transparent;
+  font-size: 0.75rem;
+}
+
+.dashboard .active-filters-bar .chips {
+  flex-basis: 450px !important;
+}
+
+.dashboard .active-filters-bar .chip {
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+.dashboard-view {
+  gap: 24px;
+}
+
+.kpi-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboard .cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard .card {
+  min-width: 0;
+  padding: 20px;
+  gap: 8px;
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+}
+
+.card-titulo {
+  display: flex;
+  align-items: flex-start;
+  min-height: 2.5em;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.card-valor {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.card-rodape {
+  margin-top: auto;
+  padding-top: 4px;
+  gap: 4px;
+  min-height: 36px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.card-rodape small {
+  font-size: inherit;
+}
+
+.variacao {
+  font-size: 0.75rem;
+}
+
+.kpi-supplement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+
+.kpi-supplement strong {
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-supplement span {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.dashboard .bloco {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 10px;
+}
+
+.dashboard .bloco-topo {
+  margin-bottom: 20px;
+}
+
+.dashboard .bloco-topo h3 {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.dashboard .alternar button {
+  min-height: 36px;
+  font-size: 0.75rem;
+  padding: 8px 12px;
+}
+
+.dashboard .alternar .ativo,
+.dashboard .municipio-filtro-btn.ativo,
+.dashboard .priority-group-btn.ativo {
+  background: var(--acao-bg);
+  color: var(--acao-texto);
+  border-color: var(--acao-bg);
+}
+
+.dashboard .recharts-cartesian-axis-tick-value {
+  fill: var(--suave);
+  font-size: 0.72rem;
+}
+
+.dashboard .recharts-cartesian-axis-line,
+.dashboard .recharts-cartesian-axis-tick-line {
+  stroke: var(--chart-grid);
+}
+
+.dashboard .recharts-legend-wrapper {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.dashboard .recharts-default-tooltip {
+  background: var(--superficie) !important;
+  border: 1px solid var(--borda-forte) !important;
+  border-radius: 8px;
+  color: var(--texto) !important;
+  box-shadow: var(--sombra);
+}
+
+.dashboard .recharts-tooltip-label {
+  color: var(--texto);
+}
+
+.dashboard .recharts-tooltip-cursor {
+  fill: var(--hover);
+}
+
+.dashboard .degrade {
+  background: linear-gradient(to right, var(--chart-map-start), var(--chart-map-end));
+}
+
+.territorio-heading h2 {
+  color: var(--suave);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.dashboard .tabela th,
+.dashboard .tabela td {
+  padding: 12px;
+  font-size: 0.8rem;
+}
+
+.dashboard .tabela thead {
+  background: var(--superficie-alt);
+}
+
+.dashboard .tabela th {
+  color: var(--suave);
+  font-size: 0.72rem;
+}
+
+.dashboard .tabela tbody tr:hover {
+  background: var(--hover);
+}
+
+.dashboard .tabela-wrap {
+  max-width: 100%;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.dashboard .tabela button.link,
+.dashboard .tabela th button {
+  display: inline-block;
+  min-height: 28px;
+  padding: 4px 0;
+}
+
+.dashboard-connection-state,
+.dashboard-loading {
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--superficie);
+}
+
+.dashboard-connection-state h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.dashboard-connection-state p,
+.dashboard-loading p {
+  color: var(--suave);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.dashboard-connection-state > button {
+  min-height: 40px;
+  margin-top: 16px;
+}
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--suave);
+}
+
+.dashboard-footer p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.dashboard-footer p:last-child {
+  text-align: right;
+}
+

@@ -68,7 +68,9 @@ Estes são os testes matemáticos da preparação, não uma auditoria WCAG compl
 - `src/components/layout/Header.tsx` e `DataInfoBar.tsx`: título por visão, tema e metadados reais. Nenhuma data demonstrativa ou botão Ajuda sem ação.
 - `src/pages/Dashboard/Dashboard.tsx`: layout lateral; filtros em uma única fonte de estado; painéis permanentemente montados, com consultas e gráficos visuais ativos somente na visão selecionada. Mapa e tabela continuam exclusivos.
 - `src/components/kpis/KpiCards.tsx`: quatro cartões principais alinhados. A contagem existente de municípios atendidos permanece como informação de apoio, sem quinta coluna ou métrica removida.
-- `src/styles/brand.css`: tokens e regras da marca, temas claro/escuro, espaçamento, gráficos, campos, tabela, foco e movimento reduzido. Importado depois das folhas anteriores, sem migração de stack ou biblioteca nova.
+- `src/styles/globals*.css`: estilos compartilhados, divididos entre base, filtros, conteúdo e municípios. A ordem de importação está em `src/main.tsx`.
+- `src/styles/brand.css`: tokens da marca e temas claro/escuro.
+- `src/styles/brand-layout.css`, `brand-components.css` e `brand-responsive.css`: regras da marca para layout, componentes, acessibilidade e telas menores. Importados nessa ordem após os estilos globais e do dashboard.
 - Gráficos usam tokens da paleta; séries temporais repetidas têm traçados diferentes para reduzir ambiguidade. O mapa mantém a transformação pela raiz e compartilha os mesmos extremos de cor com a legenda.
 - Preferência `sus-theme` preservada. Exportar CSV mantém URL e comportamento; suas cores agora usam o par de ação adequado ao tema.
 - Estados de carregamento e erro mantêm o menu e o cabeçalho visíveis; dados indisponíveis não são substituídos por números fictícios.

@@ -61,31 +61,36 @@ export default function TopCidChart({ filtros, ativo = true }: { filtros: Filtro
       )}
       {ativo && q.data && q.data.itens.length > 0 && (
         <div className={q.isFetching ? "grafico atualizando" : "grafico"}>
-          <ResponsiveContainer width="100%" height={340}>
-            <BarChart
-              data={q.data.itens}
-              layout="vertical"
-              margin={{ top: 8, right: 24, left: 0, bottom: 0 }}
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="var(--borda)"
-                horizontal={false}
-              />
-              <XAxis
-                type="number"
-                tickFormatter={(v: number) => nf.format(v)}
-              />
-              <YAxis type="category" dataKey="cid3" width={48} />
-              <Tooltip content={<DicaCid />} />
-              <Bar
-                dataKey="casos"
-                name="Internações"
-                fill="var(--chart-category)"
-                radius={[0, 4, 4, 0]}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+          <div
+            role="group"
+            aria-label="Ranking dos dez códigos CID-10 com mais internações no recorte selecionado"
+          >
+            <ResponsiveContainer width="100%" height={340}>
+              <BarChart
+                data={q.data.itens}
+                layout="vertical"
+                margin={{ top: 8, right: 24, left: 0, bottom: 0 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="var(--borda)"
+                  horizontal={false}
+                />
+                <XAxis
+                  type="number"
+                  tickFormatter={(v: number) => nf.format(v)}
+                />
+                <YAxis type="category" dataKey="cid3" width={48} />
+                <Tooltip content={<DicaCid />} />
+                <Bar
+                  dataKey="casos"
+                  name="Internações"
+                  fill="var(--chart-category)"
+                  radius={[0, 4, 4, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
           <p className="nota">
             Passe o mouse sobre a barra para ver o grupo, o capítulo, a
             participação e os óbitos.

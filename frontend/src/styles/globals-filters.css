@@ -1,0 +1,279 @@
+/* Seletor de grupos de doenças (GroupSelect) */
+.group-select {
+  position: relative;
+  width: 100%;
+}
+
+.group-select-trigger {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-align: left;
+  border: 1px solid var(--borda-forte);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.group-select-menu,
+.group-select-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group-select-search {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 6px;
+  background: var(--superficie-alt);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.group-select-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.group-select-option,
+.group-select-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.group-select-option:hover,
+.group-select-item:hover {
+  background: var(--hover);
+}
+
+.group-select-option input,
+.group-select-item input {
+  margin-top: 2px;
+  accent-color: var(--azul);
+}
+
+.group-select-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.group-select-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: var(--azul-suave);
+  border: 1px solid color-mix(in srgb, var(--azul) 40%, transparent);
+  color: var(--texto);
+}
+
+.group-select-badge button {
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  line-height: 1;
+  color: var(--suave);
+}
+
+.group-select-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.group-select-empty {
+  font-size: 0.82rem;
+  color: var(--suave);
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* Filtro de códigos CID-10 */
+.cid-input-wrap,
+.cid-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cid-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.cid-resolved-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cid-tag,
+.cid-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--azul-suave);
+  border: 1px solid color-mix(in srgb, var(--azul) 40%, transparent);
+  color: var(--texto);
+}
+
+.cid-tag button,
+.cid-chip button {
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  line-height: 1;
+  color: var(--suave);
+}
+
+/* Conteúdo principal */
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Resumo de filtros ativos */
+.active-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font-size: 0.83rem;
+}
+
+.active-filters-bar strong,
+.active-filters-label {
+  color: var(--suave);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.active-filters-bar .chip,
+.active-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--azul-suave);
+  border: 1px solid color-mix(in srgb, var(--azul) 40%, transparent);
+  color: var(--texto);
+}
+
+.active-filters-bar .chip button,
+.active-filter-chip button {
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  line-height: 1;
+  color: var(--suave);
+  font-weight: 700;
+}
+
+.active-filters-bar .chip button:hover,
+.active-filter-chip button:hover {
+  background: transparent;
+  color: var(--texto);
+}
+
+.active-filters-clear {
+  margin-left: auto;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+/* Barra de grupos prioritários */
+.priority-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.priority-groups-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--suave);
+  margin-right: 4px;
+}
+
+.priority-groups button,
+.priority-group-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1px solid var(--borda-forte);
+  background: var(--superficie-alt);
+  color: var(--texto);
+}
+
+.priority-groups button:hover,
+.priority-group-btn:hover {
+  background: var(--hover);
+  border-color: var(--azul);
+}
+
+.priority-groups button.ativo,
+.priority-group-btn.ativo {
+  background: var(--azul);
+  color: #ffffff;
+  border-color: var(--azul);
+}
+

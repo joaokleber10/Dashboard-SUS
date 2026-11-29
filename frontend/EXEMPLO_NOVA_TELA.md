@@ -208,7 +208,7 @@ if (meta.data && filtros === null) {
 
 ## 🎨 CSS Classes Disponíveis
 
-A nova estrutura mantém todos os estilos globais em `styles/globals.css`. Use as classes predefinidas:
+Os estilos compartilhados ficam nos arquivos `styles/globals*.css`, importados em `src/main.tsx`. Use as classes predefinidas:
 
 ```css
 .layout          /* Layout com filtros e conteúdo */
