@@ -234,7 +234,7 @@ const FilterPanel = memo(function FilterPanel({ meta, filtros, onChange }: Props
           )}
           <label className="campo">Município
             <select value={filtros.municipio} onChange={(event) => set("municipio", event.target.value)}>
-              <option value="">Todos os municípios</option>
+              <option value="">Patos</option>
               {filtros.municipio && !opcoesMunicipio.some((m) => m.codigo === filtros.municipio) && (
                 <option value={filtros.municipio}>
                   {filtros.municipio === foco?.municipio_codigo ? foco.municipio_nome ?? filtros.municipio : filtros.municipio} (selecionado)
