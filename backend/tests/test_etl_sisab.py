@@ -54,17 +54,20 @@ def test_relatorio_oficial_rejeita_outro_ano(tmp_path):
 def test_api_soma_e_separa_tipos(tmp_path, monkeypatch):
     entrada = tmp_path / "entrada"
     entrada.mkdir()
-    (entrada / "dados.csv").write_text("competencia;uf;ibge;tipo_producao;categoria;valor\n202601;PB;250750;atendimento_individual;Consulta;5\n202601;PB;250400;atendimento_individual;Consulta;3\n202602;PB;250750;atendimento_individual;Consulta;2\n202601;PB;250750;procedimento;Procedimento;99\n", encoding="utf-8")
+    (entrada / "dados.csv").write_text("competencia;uf;ibge;tipo_producao;categoria;valor\n202601;PB;250750;atendimento_individual;Consulta;5\n202601;PB;250400;atendimento_individual;Consulta;3\n202602;PB;250750;atendimento_individual;Consulta;2\n202601;PB;250750;atendimento_individual;Atendimento Individual;50\n202601;PB;250750;procedimento;Procedimento;99\n", encoding="utf-8")
     banco = tmp_path / "sisab.duckdb"
     executar(entrada, tmp_path, banco)
     monkeypatch.setenv("SISAB_DUCKDB_PATH", str(banco))
     client = TestClient(app)
-    assert client.get("/meta/filtros").json()["uf"] == "PB"
+    metadados = client.get("/meta/filtros").json()
+    assert metadados["uf"] == "PB"
+    assert "Atendimento Individual" not in metadados["categorias"]
+    assert "Procedimento" not in metadados["categorias"]
     resposta = client.get("/producao/indicadores", params={"tipo": "atendimento_individual"})
     assert resposta.status_code == 200
-    assert resposta.json()["total"] == 10
+    assert resposta.json()["total"] == 60
     assert resposta.json()["categorias"] == [{"nome": "Consulta", "valor": 10}]
-    assert resposta.json()["serie"] == [{"competencia": "202601", "valor": 8}, {"competencia": "202602", "valor": 2}]
+    assert resposta.json()["serie"] == [{"competencia": "202601", "valor": 58}, {"competencia": "202602", "valor": 2}]
     assert client.get("/producao/indicadores", params={"tipo": "atendimento_individual", "municipio": "250750", "inicio": "202602"}).json()["total"] == 2
     assert client.get("/producao/indicadores").status_code == 422
     assert client.get("/producao/export.csv", params={"tipo": "procedimento"}).text.count("Procedimento") == 1
