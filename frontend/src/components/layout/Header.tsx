@@ -1,22 +1,22 @@
 import { useEffect } from "react";
 import { Theme, ThemeToggle, salvarTema } from "../common/ThemeToggle";
-import type { Meta } from "../../types";
-import { DataInfoBar } from "./DataInfoBar";
+import { SisabAccess } from "./SisabAccess";
+import type { ResumoSisab } from "../../services/api";
 
 interface HeaderProps {
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
-  titulo?: string;
-  descricao?: string;
-  meta?: Meta;
+  onResumoSisabChange: (resumo: ResumoSisab | null) => void;
+  onSisabImportado: () => void;
+  competencias?: string[];
 }
 
 export function Header({
   theme,
   onThemeChange,
-  titulo = "Monitoramento Epidemiológico — SUS",
-  descricao = "Internações hospitalares (SIH/SUS) · foco inicial: doenças cardiorrespiratórias",
-  meta,
+  onResumoSisabChange,
+  onSisabImportado,
+  competencias,
 }: HeaderProps) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -32,17 +32,17 @@ export function Header({
       <div className="topo-row">
         <div className="topo-contexto">
           <span className="topo-eyebrow">Gestão pública · Saúde</span>
-          <h1>{titulo}</h1>
-          <p>{descricao}</p>
+          <h1>Painel SISAB</h1>
+          <p>Produção da Atenção Primária na Paraíba.</p>
         </div>
         <div className="topo-ferramentas">
-          {meta ? <DataInfoBar meta={meta} compacta /> : (
-            <div className="topo-meta-pendente">
-              <strong>SIH/SUS · DATASUS</strong>
-              <span>Metadados da base ainda indisponíveis</span>
-            </div>
-          )}
+          <div className="topo-meta-pendente">
+            <strong>Base de dados: CSV SISAB importado</strong>
+            {competencias && competencias.length > 0 && <span>Competências: {competencias[0].slice(4)}/{competencias[0].slice(0, 4)} a {competencias[competencias.length - 1].slice(4)}/{competencias[competencias.length - 1].slice(0, 4)}</span>}
+            <span>UF: PB</span>
+          </div>
           <ThemeToggle theme={theme} onToggle={handleThemeToggle} />
+          <SisabAccess onResumoChange={onResumoSisabChange} onImportado={onSisabImportado} />
         </div>
       </div>
     </header>

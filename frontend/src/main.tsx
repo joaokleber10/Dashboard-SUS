@@ -13,6 +13,7 @@ import "./styles/brand.css";
 import "./styles/brand-layout.css";
 import "./styles/brand-components.css";
 import "./styles/brand-responsive.css";
+import "./styles/sisab.css";
 
 // Configuracao compartilhada por todas as consultas do aplicativo.
 const queryClient = new QueryClient({

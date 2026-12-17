@@ -1,5 +1,38 @@
 # Dashboard SUS — Monitoramento Epidemiológico
 
+> A interface principal consulta a produção SISAB importada, separada do banco SIH. As seções históricas sobre SIH abaixo documentam o ETL e as consultas legadas; não descrevem os indicadores atuais da interface.
+
+## Produção SISAB 2026: importação
+
+1. Abra o [relatório oficial Saúde: Atendimento/Visita](https://sisab.saude.gov.br/paginas/acessoRestrito/relatorio/federal/saude/RelSauProducao.xhtml). Escolha **Estado**, marque **PB**, selecione uma competência de 2026, configure linha **Município**, coluna **Competência** e selecione um único tipo de produção, sem filtros adicionais. Em **Download**, escolha **Csv**. Em 17/12/2026 o relatório listava janeiro a outubro; a disponibilidade pode mudar.
+2. Entre no painel e envie o CSV. O formato oficial reconhecido contém os metadados de competência, estado e tipo de produção, seguidos de `Uf;Ibge;Municipio;JAN/2026;` ou coluna equivalente para outro mês. Outros layouts ou filtros são rejeitados; os formatos XLSX, ZIP e outros são apenas armazenados. O ZIP de dados de 2025 não é importado para o painel de 2026.
+3. Cada upload CSV válido **substitui a base SISAB atual** pelo conteúdo daquele arquivo, sem combinar competências anteriores; o banco e Parquet anteriores são preservados como arquivos `.bak`. Para reunir vários meses ou tipos, use o ETL com arquivos na pasta indicado abaixo, sem duplicar dimensões. Não combine extrações com recortes sobrepostos.
+
+Cabeçalho obrigatório: `competencia;uf;ibge;tipo_producao;categoria;valor`. Campos opcionais: `sexo;faixa_etaria`. Competência aceita `202601` ou `2026-01`; UF é `PB`; IBGE é código municipal de 6 ou 7 dígitos; valor é não negativo, sem separador de milhar, com ponto ou vírgula decimal. Tipos aceitos: `atendimento_individual`, `atendimento_odontologico`, `procedimento`, `visita_domiciliar`, `ciap_cid`. Use uma categoria fixa para um relatório que não contenha essa dimensão, identificando precisamente o indicador.
+
+```csv
+competencia;uf;ibge;tipo_producao;categoria;valor;sexo;faixa_etaria
+202601;PB;2507507;atendimento_individual;Atendimentos;120;;
+```
+
+O exemplo é fictício e serve apenas para ilustrar o formato. O ETL valida o ano e mês, UF, município no catálogo IBGE de PB, dígito verificador quando presente, valor, tipo e duplicidade; exclui UFs válidas diferentes de PB. Ele não comprova que a competência esteja publicada ou que os dados sejam autênticos. Registros inválidos de PB interrompem a carga. A saída é `data/processed/sisab/producao_2026_pb.parquet` e o banco separado `data/sisab_producao.duckdb`; a tabela `internacoes` existente não é alterada.
+
+### Carga e atualização
+
+No Docker, prepare o `.env`, os CSVs e execute `docker compose up --build`. O Compose executa o ETL antes da API. Para atualizar um ambiente já em execução, pare primeiro o backend, pois o DuckDB não permite um escritor simultâneo à conexão de leitura de outro processo; execute novamente o ETL e reinicie os serviços. Os comandos abaixo recriam serviços, não os execute se houver outra atividade dependente deles:
+
+```bash
+docker compose stop backend
+docker compose run --rm --no-deps etl
+docker compose up -d backend frontend
+```
+
+O ETL reconstrói a tabela a partir de todos os CSVs presentes na pasta. Guarde um único conjunto de arquivos sem sobreposição: a mesma chave em mais de um arquivo é rejeitada. O upload autenticado de CSV executa o ETL em processo separado e atualiza o painel somente após sucesso. A malha PB é obtida do IBGE pelo ETL com `--geo` se não houver cache; em caso de falha o painel mostra a tabela sem mapa.
+
+Sem Docker, instale os requisitos do backend, configure `DATA_DIR`, `SISAB_CSV_DIR` e `SISAB_DUCKDB_PATH` para os mesmos caminhos na API e no ETL e, a partir de `backend/`, execute `python -m src.etl_sisab --geo` com a API parada. Inicie depois `python -m uvicorn src.app:app --port 8000`. A API abre o banco SISAB exclusivamente em modo somente leitura.
+
+As rotas SISAB são `/meta/filtros`, `/producao/indicadores`, `/producao/export.csv` e `/producao/geojson`; indicadores e exportação exigem `tipo`, evitando somar diferentes tipos. O painel oferece filtros por competência, município, categoria e, quando informados, sexo e faixa etária. As rotas hospitalares legadas permanecem no código e **não representam dados SISAB**. Não utilize essas rotas para analisar produção da APS.
+
 Dashboard interativo de saúde pública construído sobre dados abertos do **SUS (DATASUS / Ministério da Saúde)**. Parte das internações hospitalares do **SIH/SUS** e permite acompanhar agravos por capítulo da CID-10, território, período e perfil demográfico, com um município em foco (por padrão, **Patos/PB**) e suporte para anexar uma base local da cidade.
 
 O foco inicial são as **doenças do aparelho circulatório (CID-10 cap. IX)** e **respiratório (cap. X)**, mas a arquitetura é extensível a qualquer outro grupo de agravos.
@@ -75,7 +108,7 @@ flowchart LR
 | Interface     | React + Vite + TypeScript + Recharts | Painel interativo; mapa em SVG, sem serviço externo         |
 | Execução      | Docker Compose + Nginx               | Três serviços: `etl` → `backend` → `frontend`               |
 
-O DuckDB aceita um único escritor: o **ETL grava**, a **API só lê** (`read_only`).
+O DuckDB aceita um único escritor: o **ETL grava**, e a **API só lê o DuckDB** (`read_only`). O envio SISAB armazena arquivos separadamente e não escreve nesse banco.
 
 ---
 
@@ -124,6 +157,14 @@ Todas as variáveis ficam no arquivo `.env` (modelo em `.env.example`).
 
 > Alterou `VITE_API_URL`? Rode `docker compose up --build` para refazer o frontend.
 
+### Acesso SISAB
+
+No arquivo `.env` privado, configure `SISAB_USUARIO`, `SISAB_SENHA` e `SISAB_SEGREDO`. Use uma senha forte e um segredo aleatório com pelo menos 32 bytes; por exemplo, gere o segredo com `openssl rand -hex 32`. Reinicie o backend após alterar as variáveis. Sem essa configuração, o login retorna HTTP 503. Existe uma única conta configurada pelo administrador, não há cadastro de usuários.
+
+Após entrar pelo botão **Login**, selecione um arquivo de até 100 MB. O arquivo é armazenado com nome aleatório no diretório `SISAB_DIRETORIO` (no Docker, `/app/data/sisab`). CSVs compatíveis são validados e substituem a base SISAB, com backup da versão anterior. Outros formatos são apenas armazenados e não atualizam os indicadores. O envio **não alimenta os indicadores SIH**. A sessão expira após uma hora; sair remove o token da interface, sem revogá-lo antes da expiração.
+
+Arquivos SISAB podem conter dados pessoais sensíveis. Restrinja o acesso ao diretório e aos backups, evite dados identificáveis e observe a LGPD. Em produção, use HTTPS e proteção contra tentativas repetidas de login no proxy de acesso; este login simples não oferece controle de tentativas, gestão de usuários ou auditoria.
+
 **Nomes de CID-10.** Por padrão, cada código mostra o nome do **bloco** a que pertence (`backend/src/cid10_blocos.py`), por exemplo _I21 · Doenças isquêmicas do coração (bloco I20-I25)_. Para o nome exato de cada categoria, coloque um CSV com as colunas `CAT` e `DESCRICAO` em `backend/refs/cid10.csv`; as categorias presentes nele passam na frente.
 
 ---
@@ -153,7 +194,8 @@ Documentação interativa em `/docs`. Todos os endpoints de dados aceitam os mes
 | Endpoint               | Descrição                                                          |
 | ---------------------- | ------------------------------------------------------------------ |
 | `GET /health`          | Estado do serviço e do banco                                       |
-| `GET /meta/filtros`    | Opções dos filtros, período disponível, município em foco e fontes |
+| `GET /meta/filtros`    | Fonte, competências e filtros disponíveis na base SISAB |
+| `GET /legado/meta/filtros` | Metadados da base hospitalar SIH legada |
 | `GET /kpis`            | Indicadores com variação                                           |
 | `GET /serie-temporal`  | Evolução mensal (por capítulo ou total)                            |
 | `GET /demografia`      | Distribuição por faixa etária e sexo                               |
@@ -163,6 +205,9 @@ Documentação interativa em `/docs`. Todos os endpoints de dados aceitam os mes
 | `GET /municipios/mapa` | Todos os municípios do recorte, para o mapa                        |
 | `GET /geojson`         | Malha municipal da UF                                              |
 | `GET /export.csv`      | Dados filtrados em CSV (streaming, limitado por `EXPORT_MAX_ROWS`) |
+| `POST /auth/login`     | Recebe JSON com `usuario` e `senha` e retorna um token de uma hora |
+| `POST /sisab/arquivos?nome=arquivo.csv` | Recebe o conteúdo binário no corpo, com `Authorization: Bearer <token>` |
+| `GET /sisab/resumo`    | Resumo agregado autenticado da última planilha SISAB compatível |
 
 **Parâmetros de filtro:** `capitulo_ids`, `grupo_ids`, `cid_codigos`, `uf`, `municipio`, `data_inicio`, `data_fim`, `faixas_etarias`, `sexos`, `carater`, `complexidade`, `fontes`, `municipio_ref` (`residencia` ou `atendimento`) e `comparacao` (`periodo_anterior` ou `ano_anterior`).
 

@@ -93,6 +93,69 @@ async function get<T>(caminho: string, query = ""): Promise<T> {
 
 export const buscarMeta = () => get<Meta>("/meta/filtros");
 
+async function post<T>(caminho: string, init: RequestInit): Promise<T> {
+  let resposta: Response;
+  try {
+    resposta = await fetch(`${BASE}${caminho}`, { ...init, method: "POST" });
+  } catch {
+    throw new ApiError(0, `Não foi possível falar com a API em ${BASE}.`);
+  }
+  if (!resposta.ok) {
+    const corpo: { detail?: unknown } = await resposta.json().catch(() => ({}));
+    throw new ApiError(resposta.status, formatarDetalhe(corpo.detail));
+  }
+  return resposta.json() as Promise<T>;
+}
+
+export const entrarSisab = (usuario: string, senha: string) =>
+  post<{ token: string; expira_em: number }>("/auth/login", {
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ usuario, senha }),
+  });
+
+export const enviarSisab = (arquivo: File, token: string) =>
+  post<{ id: string; tamanho: number; formato: string; importado: boolean; registros?: number; motivo?: string }>(
+    `/sisab/arquivos?${new URLSearchParams({ nome: arquivo.name })}`,
+    { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/octet-stream" }, body: arquivo },
+  );
+
+export type ResumoSisab =
+  | { disponivel: false; motivo?: string }
+  | { disponivel: true; id: string; totais: { estabelecimentos: number; equipes: number; acs: number } };
+
+export async function buscarResumoSisab(token: string): Promise<ResumoSisab> {
+  let resposta: Response;
+  try {
+    resposta = await fetch(`${BASE}/sisab/resumo`, { headers: { Authorization: `Bearer ${token}` } });
+  } catch {
+    throw new ApiError(0, `Não foi possível falar com a API em ${BASE}.`);
+  }
+  if (!resposta.ok) {
+    const corpo: { detail?: unknown } = await resposta.json().catch(() => ({}));
+    throw new ApiError(resposta.status, formatarDetalhe(corpo.detail));
+  }
+  return resposta.json() as Promise<ResumoSisab>;
+}
+
+export interface MetaProducao {
+  fonte: string; uf: string; competencias: string[]; tipos: string[]; categorias: string[];
+  sexos: string[]; faixas_etarias: string[]; municipios: { codigo: string; nome: string }[];
+}
+export interface FiltrosProducao { tipo: string; inicio: string; fim: string; municipio: string; categoria: string; sexo: string; faixa_etaria: string }
+export interface IndicadoresProducao {
+  total: number | null; municipios: number; competencias: number;
+  serie: { competencia: string; valor: number }[];
+  territorios: { codigo: string; nome: string; valor: number }[];
+  categorias: { nome: string; valor: number }[];
+  demografia: { faixa_etaria: string; sexo: string; valor: number }[];
+}
+export const buscarMetaProducao = () => get<MetaProducao>("/producao/meta/filtros");
+export const buscarIndicadoresProducao = (filtros: FiltrosProducao) =>
+  get<IndicadoresProducao>("/producao/indicadores", new URLSearchParams(Object.entries(filtros).filter(([, valor]) => valor)).toString());
+export const urlExportarProducao = (filtros: FiltrosProducao) =>
+  `${BASE}/producao/export.csv?${new URLSearchParams(Object.entries(filtros).filter(([, valor]) => valor))}`;
+export const buscarGeoProducao = () => get<GeoJson>("/producao/geojson");
+
 export const buscarKpis = (f: Filtros) => get<KpisResp>("/kpis", paraQuery(f));
 
 export const buscarSerie = (f: Filtros, agrupar: "capitulo" | "total") =>

@@ -37,7 +37,7 @@ def client(tmp_path, monkeypatch):
 
 def test_health_e_meta(client):
     assert client.get("/health").json() == {"status": "ok", "banco": True}
-    m = client.get("/meta/filtros").json()
+    m = client.get("/legado/meta/filtros").json()
     assert any(c["id"] == "IX" for c in m["capitulos"])
     assert m["periodo"]["competencia_min"] == "2023-01" and m["ufs_disponiveis"] == ["PB"]
 
@@ -151,13 +151,13 @@ def test_export_csv_validacao_e_limite(client, monkeypatch):
 
 def test_meta_informa_limite_e_capitulos_padrao(client, monkeypatch):
     monkeypatch.setenv("EXPORT_MAX_ROWS", "1234")
-    m = client.get("/meta/filtros").json()
+    m = client.get("/legado/meta/filtros").json()
     assert m["export_max_linhas"] == 1234
     assert [c["id"] for c in m["capitulos"] if c["padrao"]] == ["IX", "X"]
 
 
 def test_meta_fonte_e_kpis_municipios_atendidos(client):
-    m = client.get("/meta/filtros").json()
+    m = client.get("/legado/meta/filtros").json()
     assert m["periodo"]["fonte"] == "SIH/SUS (RD — DATASUS)"
     assert m["periodo"]["ultima_atualizacao"]
     a = client.get("/kpis").json()["atual"]

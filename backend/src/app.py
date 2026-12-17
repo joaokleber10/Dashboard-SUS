@@ -24,12 +24,16 @@ from src.dictionary import meta_filtros, resolver_cid, uf_valida
 from src.geo import ler_malha
 from src.export import gerar_csv, limite_export, nome_arquivo
 from src.schemas import Filtros
+from src.sisab import router as sisab_router
+from src.api_producao import router as producao_router, meta as meta_producao
 
 app = FastAPI(title="Dashboard Epidemiológico SUS", version="0.1.0")
 
 _origens = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=_origens, allow_methods=["GET"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=_origens, allow_methods=["GET", "POST"], allow_headers=["*"])
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.include_router(sisab_router)
+app.include_router(producao_router)
 
 
 @app.exception_handler(duckdb.CatalogException)
@@ -76,7 +80,7 @@ def health():
     return {"status": "ok" if existe else "sem_dados", "banco": existe}
 
 
-@app.get("/meta/filtros")
+@app.get("/legado/meta/filtros")
 def meta(db=Depends(get_db)):
     """Opções dos seletores (dicionário) + o que existe de fato no banco."""
     dados = meta_filtros()
@@ -96,6 +100,9 @@ def meta(db=Depends(get_db)):
     ] if tem_fonte else []
     dados["ufs_disponiveis"] = [r[0] for r in db.execute("SELECT DISTINCT uf FROM internacoes ORDER BY 1").fetchall()]
     return dados
+
+
+app.add_api_route("/meta/filtros", meta_producao, methods=["GET"], tags=["SISAB produção"])
 
 
 @app.get("/kpis")

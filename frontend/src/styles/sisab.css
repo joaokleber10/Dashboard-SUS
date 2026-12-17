@@ -1,0 +1,93 @@
+.sisab-trigger {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sisab-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 24px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+.sisab-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.sisab-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.sisab-heading h2 { margin: 0; font-size: 1.15rem; }
+.sisab-heading button { border: 0; background: transparent; color: var(--texto); font-size: 1.5rem; cursor: pointer; }
+.sisab-form { display: grid; gap: 8px; }
+.sisab-form label { font-weight: 600; font-size: 0.875rem; }
+.sisab-form input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--borda-forte); border-radius: 6px; background: var(--bg); color: var(--texto); }
+.sisab-form small { color: var(--suave); }
+.sisab-actions { display: flex; gap: 8px; margin-top: 12px; }
+.sisab-actions button { padding: 9px 14px; border: 1px solid var(--borda-forte); border-radius: 6px; background: var(--superficie-alt); color: var(--texto); cursor: pointer; }
+.sisab-actions button:first-child { background: var(--azul); border-color: var(--azul); color: #fff; }
+.sisab-actions button:disabled { opacity: 0.6; cursor: not-allowed; }
+.sisab-error { color: #e04f4f; overflow-wrap: anywhere; }
+.sisab-success { color: var(--verde); overflow-wrap: anywhere; }
+
+.sisab-resumo { padding: 18px 20px; border-left: 4px solid var(--azul); background: var(--superficie-alt); }
+.sisab-resumo h2 { margin: 0; font-size: 1.05rem; }
+.sisab-resumo p { margin: 6px 0 14px; color: var(--suave); font-size: 0.85rem; }
+.sisab-resumo dl { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 0; }
+.sisab-resumo dt { color: var(--suave); font-size: 0.8rem; }
+.sisab-resumo dd { margin: 4px 0 0; font-size: 1.35rem; font-weight: 700; }
+.sisab-filtros { padding: 16px 20px 20px; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); }
+.sisab-filtros-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borda); }
+.sisab-filtros h2 { margin: 0; font-size: .875rem; }
+.sisab-filtros-topo p { margin: 4px 0 0; color: var(--suave); font-size: .75rem; }
+.sisab-filtros-topo button, .sisab-filtros-acoes button { min-height: 32px; padding: 6px 12px; border: 1px solid var(--borda-forte); border-radius: 6px; background: transparent; color: var(--texto); font-weight: 600; cursor: pointer; }
+.sisab-grade-filtros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 20px; }
+.sisab-grade-filtros label { display: grid; gap: 6px; min-width: 0; font-size: .75rem; font-weight: 600; }
+.sisab-grade-filtros select { width: 100%; min-width: 0; min-height: 40px; padding: 8px; border: 1px solid var(--borda-forte); border-radius: 6px; background: var(--superficie); color: var(--texto); }
+.sisab-atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sisab-atalhos button { min-height: 32px; padding: 5px 10px; border: 1px solid var(--borda-forte); border-radius: 6px; background: transparent; color: var(--texto); font-size: .75rem; cursor: pointer; }
+.sisab-atalhos button:disabled { opacity: .6; cursor: not-allowed; }
+.sisab-avancados { margin-top: 12px; border-top: 1px solid var(--borda); }
+.sisab-avancados summary { padding: 14px 0; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.sisab-avancados-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sisab-avancados-grade h3 { margin: 0 0 12px; font-size: .85rem; }
+.sisab-avancados-grade label { display: grid; gap: 6px; margin-bottom: 12px; font-size: .75rem; font-weight: 600; }
+.sisab-avancados-grade select { width: 100%; min-height: 40px; padding: 8px; border: 1px solid var(--borda-forte); border-radius: 6px; background: var(--superficie); color: var(--texto); }
+.sisab-avancados-grade p { color: var(--suave); font-size: .8rem; }
+.sisab-filtros-ativos { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie-alt); font-size: .75rem; }
+.sisab-filtros-ativos > div:first-child, .sisab-filtros-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sisab-filtros-ativos > div:first-child > span:first-child { color: var(--suave); }
+.sisab-chip { padding: 4px 8px; border: 1px solid var(--borda-forte); border-radius: 5px; background: transparent; color: var(--texto); font: inherit; }
+button.sisab-chip { cursor: pointer; }
+.sisab-filtros-acoes a { display: inline-flex; align-items: center; min-height: 32px; padding: 6px 12px; border-radius: 6px; background: var(--acao-bg); color: var(--acao-texto); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.dashboard .sisab-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dashboard .sisab-cards .card { min-height: 144px; border-radius: 8px; }
+.dashboard .sisab-bloco { border-radius: 8px; }
+.sisab-grafico { height: 300px; min-width: 0; overflow: hidden; }
+.sisab-perfil-grafico { height: 340px; min-width: 0; overflow: hidden; }
+.sisab-mapa { width: min(100%, 900px); margin: 0 auto; }
+.sisab-mapa-legenda { display: flex; align-items: center; gap: 7px; color: var(--suave); font-size: .75rem; }
+.sisab-mapa-escala { width: 150px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--chart-map-start), var(--chart-map-end)); }
+.sisab-mapa-destaque, .sisab-mapa-nota { margin: 8px 0 0; font-size: .75rem; }
+.sisab-mapa-nota { color: var(--suave); }
+.sisab-tabela { overflow-x: auto; max-height: 420px; overflow-y: auto; }
+.sisab-tabela table { width: 100%; border-collapse: collapse; }
+.sisab-tabela th, .sisab-tabela td { padding: 9px; border-bottom: 1px solid var(--borda); text-align: left; }
+
+@media (max-width: 700px) {
+  .topo-ferramentas { flex-wrap: wrap; }
+  .sisab-grade-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sisab-filtros-ativos { align-items: flex-start; flex-direction: column; }
+  .sisab-avancados-grade { grid-template-columns: 1fr; gap: 12px; }
+  .dashboard .sisab-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 380px) {
+  .sisab-grade-filtros { grid-template-columns: 1fr; }
+  .sisab-filtros-topo { flex-wrap: wrap; }
+}

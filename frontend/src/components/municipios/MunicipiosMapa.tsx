@@ -15,7 +15,7 @@ const METRICAS: { id: Metrica; nome: string }[] = [
 ];
 
 /** Projeção equiretangular corrigida pela latitude média: suficiente para um estado. */
-function montarCaminhos(geo: GeoJson) {
+export function montarCaminhos(geo: GeoJson) {
   let minX = Infinity,
     maxX = -Infinity,
     minY = Infinity,

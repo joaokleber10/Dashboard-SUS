@@ -2,7 +2,7 @@
 # Todas as variáveis vêm do arquivo .env (env_file + interpolação ${...}).
 
 services:
-  # 1) Coleta/limpeza do SIH e carga no DuckDB. Idempotente: meses já processados são pulados.
+  # 1) Importação dos CSVs normalizados SISAB 2026 de PB.
   etl:
     build:
       context: ./backend
@@ -11,7 +11,10 @@ services:
         PYTHON_VERSION: ${PYTHON_VERSION:-3.12}
     image: sus-backend
     env_file: .env
-    command: python -m src.etl
+    command: python -m src.etl_sisab --geo
+    environment:
+      SISAB_CSV_DIR: /app/dados-locais/sisab
+      SISAB_DUCKDB_PATH: /app/data/sisab_producao.duckdb
     volumes:
       - dados:/app/data
       - ./backend/refs:/app/refs:ro
@@ -22,6 +25,8 @@ services:
   backend:
     image: sus-backend
     env_file: .env
+    environment:
+      SISAB_DUCKDB_PATH: /app/data/sisab_producao.duckdb
     depends_on:
       etl:
         condition: service_completed_successfully
