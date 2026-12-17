@@ -68,7 +68,7 @@ def indicadores(f=Depends(filtros), db=Depends(get_sisab_db)):
     total, municipios, competencias = db.execute(f"SELECT sum(valor), count(DISTINCT ibge), count(DISTINCT competencia) FROM sisab_producao WHERE {where}", params).fetchone()
     serie = db.execute(f"SELECT competencia, sum(valor) FROM sisab_producao WHERE {where} GROUP BY 1 ORDER BY 1", params).fetchall()
     territorios = db.execute(f"SELECT ibge, municipio, sum(valor) FROM sisab_producao WHERE {where} GROUP BY 1, 2 ORDER BY 3 DESC, 2", params).fetchall()
-    categorias = db.execute(f"SELECT categoria, sum(valor) FROM sisab_producao WHERE {where} GROUP BY 1 ORDER BY 2 DESC, 1", params).fetchall()
+    categorias = db.execute(f"SELECT categoria, sum(valor) FROM sisab_producao WHERE {where} AND categoria <> '' GROUP BY 1 ORDER BY 2 DESC, 1", params).fetchall()
     demografia = db.execute(f"SELECT faixa_etaria, sexo, sum(valor) FROM sisab_producao WHERE {where} AND faixa_etaria <> '' AND sexo <> '' GROUP BY 1, 2 ORDER BY 1, 2", params).fetchall()
     return {"total": total, "municipios": municipios, "competencias": competencias,
             "serie": [{"competencia": linha[0], "valor": linha[1]} for linha in serie],

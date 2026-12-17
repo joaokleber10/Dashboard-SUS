@@ -20,7 +20,7 @@ def test_importa_pb_2026_e_soma_por_competencia(tmp_path):
     assert executar(entrada, tmp_path, banco) == 3
 
 
-@pytest.mark.parametrize("linha", ["202513;PB;250750;atendimento_individual;Consultas;1", "202613;PB;250750;atendimento_individual;Consultas;1", "202601;PB;259999;atendimento_individual;Consultas;1", "202601;PB;2507500;atendimento_individual;Consultas;1", "202601;XX;250750;atendimento_individual;Consultas;1", "202601;PB;250750;outro;Consultas;1", "202601;PB;250750;atendimento_individual;Consultas;-1"])
+@pytest.mark.parametrize("linha", ["202513;PB;250750;atendimento_individual;Consultas;1", "202613;PB;250750;atendimento_individual;Consultas;1", "202601;PB;259999;atendimento_individual;Consultas;1", "202601;PB;2507500;atendimento_individual;Consultas;1", "202601;XX;250750;atendimento_individual;Consultas;1", "202601;PB;250750;outro;Consultas;1", "202601;PB;250750;atendimento_individual;;1", "202601;PB;250750;atendimento_individual;Consultas;-1"])
 def test_rejeita_registros_invalidos(tmp_path, linha):
     arquivo = tmp_path / "dados.csv"
     arquivo.write_text("competencia;uf;ibge;tipo_producao;categoria;valor\n" + linha, encoding="utf-8")
@@ -41,6 +41,7 @@ def test_relatorio_oficial_sisab_latin1(tmp_path):
     assert dados["competencia"].tolist() == ["202601", "202601"]
     assert dados["valor"].sum() == 2310
     assert set(dados["tipo_producao"]) == {"atendimento_individual"}
+    assert dados["categoria"].tolist() == ["", ""]
 
 
 def test_relatorio_oficial_rejeita_outro_ano(tmp_path):
@@ -62,6 +63,7 @@ def test_api_soma_e_separa_tipos(tmp_path, monkeypatch):
     resposta = client.get("/producao/indicadores", params={"tipo": "atendimento_individual"})
     assert resposta.status_code == 200
     assert resposta.json()["total"] == 10
+    assert resposta.json()["categorias"] == [{"nome": "Consulta", "valor": 10}]
     assert resposta.json()["serie"] == [{"competencia": "202601", "valor": 8}, {"competencia": "202602", "valor": 2}]
     assert client.get("/producao/indicadores", params={"tipo": "atendimento_individual", "municipio": "250750", "inicio": "202602"}).json()["total"] == 2
     assert client.get("/producao/indicadores").status_code == 422

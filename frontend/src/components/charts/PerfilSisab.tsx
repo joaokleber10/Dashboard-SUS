@@ -3,7 +3,7 @@ import type { IndicadoresProducao } from "../../services/api";
 
 const CORES = ["var(--chart-primary)", "var(--chart-secondary)", "var(--chart-category)"];
 
-export function PerfilSisab({ indicadores, tipo }: { indicadores: IndicadoresProducao; tipo: string }) {
+export function PerfilSisab({ indicadores, tipo, categoriasDisponiveis }: { indicadores: IndicadoresProducao; tipo: string; categoriasDisponiveis: boolean }) {
   const demografia = indicadores.demografia ?? [];
   const sexos = Array.from(new Set(demografia.map((item) => item.sexo)));
   const faixas = Array.from(new Set(demografia.map((item) => item.faixa_etaria)));
@@ -36,7 +36,7 @@ export function PerfilSisab({ indicadores, tipo }: { indicadores: IndicadoresPro
         </section>
         <section className="bloco sisab-bloco" aria-labelledby="sisab-agravos-titulo">
           <div className="bloco-topo"><h3 id="sisab-agravos-titulo">Top 10 categorias</h3></div>
-          {categorias.length === 0 ? <p className="vazio">Nenhuma categoria disponível para o tipo de produção e os filtros selecionados.</p> : (
+          {categorias.length === 0 ? <p className="vazio">{categoriasDisponiveis ? "Nenhuma categoria disponível para os filtros selecionados." : "O relatório importado apresenta totais por município, mas não detalha a produção por categoria."}</p> : (
             <div className="sisab-perfil-grafico" role="group" aria-label={`Dez principais categorias de ${tipo}`}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={categorias} layout="vertical" margin={{ top: 8, right: 16, bottom: 8, left: 8 }}>

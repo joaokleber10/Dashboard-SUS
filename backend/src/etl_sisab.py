@@ -57,7 +57,8 @@ def ler_relatorio_oficial(caminho: Path, texto: str) -> pd.DataFrame:
             valor = linha[indice].strip() if indice < len(linha) else ""
             if not re.fullmatch(r"(?:\d{1,3}(?:\.\d{3})+|\d+)", valor):
                 raise ValueError(f"{caminho.name}: valor de produção inválido ou ausente")
-            registros.append({"competencia": "2026" + MESES[mes.group(1)], "uf": "PB", "ibge": linha[1], "tipo_producao": tipo, "categoria": tipo_match.group(1).strip(), "valor": valor.replace(".", ""), "sexo": "", "faixa_etaria": ""})
+            # O relatório oficial soma por município e tipo; o nome do tipo não é uma categoria.
+            registros.append({"competencia": "2026" + MESES[mes.group(1)], "uf": "PB", "ibge": linha[1], "tipo_producao": tipo, "categoria": "", "valor": valor.replace(".", ""), "sexo": "", "faixa_etaria": ""})
     return pd.DataFrame(registros, columns=[*COLUNAS, *OPCIONAIS])
 
 
@@ -67,7 +68,8 @@ def ler_csv(caminho: Path) -> pd.DataFrame:
         texto = bruto.decode("utf-8-sig")
     except UnicodeDecodeError:
         texto = bruto.decode("latin-1")
-    if texto.lstrip().startswith("Secretaria de Atenção Primária"):
+    relatorio_oficial = texto.lstrip().startswith("Secretaria de Atenção Primária")
+    if relatorio_oficial:
         dados = ler_relatorio_oficial(caminho, texto)
     else:
         dados = pd.read_csv(io.StringIO(texto), sep=None, engine="python", dtype=str, keep_default_na=False)
@@ -102,7 +104,7 @@ def ler_csv(caminho: Path) -> pd.DataFrame:
             raise ValueError(f"{caminho.name}:{numero}: competência deve ser de 2026 (AAAAMM)")
         if not codigo.startswith("25") or codigo not in MUNICIPIOS_IBGE or not MUNICIPIOS_IBGE[codigo].endswith(" - PB"):
             raise ValueError(f"{caminho.name}:{numero}: município IBGE inválido para PB")
-        if tipo not in TIPOS or not categoria or not valor.is_finite() or valor < 0 or not math.isfinite(float(valor)):
+        if tipo not in TIPOS or (not categoria and not relatorio_oficial) or not valor.is_finite() or valor < 0 or not math.isfinite(float(valor)):
             raise ValueError(f"{caminho.name}:{numero}: tipo, categoria ou valor inválido")
         resultado.append({"competencia": competencia, "uf": "PB", "ibge": codigo,
                           "municipio": MUNICIPIOS_IBGE[codigo].removesuffix(" - PB"),
