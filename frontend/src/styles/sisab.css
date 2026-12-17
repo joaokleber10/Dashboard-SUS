@@ -41,7 +41,7 @@
 .sisab-resumo dl { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 0; }
 .sisab-resumo dt { color: var(--suave); font-size: 0.8rem; }
 .sisab-resumo dd { margin: 4px 0 0; font-size: 1.35rem; font-weight: 700; }
-.sisab-filtros { padding: 16px 20px 20px; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); }
+.sisab-filtros { padding: 16px 20px 20px; border: 1px solid var(--borda); border-radius: 10px; background: var(--superficie); box-shadow: var(--sombra); }
 .sisab-filtros-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borda); }
 .sisab-filtros h2 { margin: 0; font-size: .875rem; }
 .sisab-filtros-topo p { margin: 4px 0 0; color: var(--suave); font-size: .75rem; }
@@ -78,16 +78,27 @@ button.sisab-chip { cursor: pointer; }
 .sisab-tabela { overflow-x: auto; max-height: 420px; overflow-y: auto; }
 .sisab-tabela table { width: 100%; border-collapse: collapse; }
 .sisab-tabela th, .sisab-tabela td { padding: 9px; border-bottom: 1px solid var(--borda); text-align: left; }
+.sisab-tabela-selecao { padding: 3px 0; border: 0; background: transparent; color: var(--azul); text-align: left; font-weight: 600; }
+.sisab-tabela-selecao:hover, .sisab-tabela-selecao[aria-pressed="true"] { background: transparent; color: var(--texto); text-decoration: underline; }
+.sisab-tabela-selecao:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+.sisab-tabela tr:has(.sisab-tabela-selecao[aria-pressed="true"]) { background: var(--azul-suave); }
+.sisab-busca-municipio { display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: .8rem; font-weight: 500; }
+.sisab-busca-municipio input { min-height: 36px; padding: 6px 10px; border: 1px solid var(--borda-forte); border-radius: 6px; background: var(--superficie); color: var(--texto); font: inherit; }
+.sisab-paginacao { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; color: var(--suave); font-size: .8rem; }
+.sisab-paginacao > div { display: flex; gap: 8px; }
 
 @media (max-width: 700px) {
   .topo-ferramentas { flex-wrap: wrap; }
   .sisab-grade-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sisab-filtros-ativos { align-items: flex-start; flex-direction: column; }
   .sisab-avancados-grade { grid-template-columns: 1fr; gap: 12px; }
-  .dashboard .sisab-cards { grid-template-columns: 1fr; }
+  .dashboard .sisab-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sisab-busca-municipio { flex-wrap: wrap; }
+  .sisab-paginacao { align-items: flex-start; flex-direction: column; }
 }
 
 @media (max-width: 380px) {
   .sisab-grade-filtros { grid-template-columns: 1fr; }
   .sisab-filtros-topo { flex-wrap: wrap; }
+  .dashboard .sisab-cards { grid-template-columns: 1fr; }
 }

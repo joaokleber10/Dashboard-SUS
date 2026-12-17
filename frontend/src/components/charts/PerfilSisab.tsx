@@ -11,7 +11,7 @@ export function PerfilSisab({ indicadores, tipo }: { indicadores: IndicadoresPro
     faixa,
     ...Object.fromEntries(demografia.filter((item) => item.faixa_etaria === faixa).map((item) => [item.sexo, item.valor])),
   }));
-  const agravos = tipo === "ciap_cid" ? indicadores.categorias.slice(0, 10) : [];
+  const categorias = indicadores.categorias.slice(0, 10);
 
   return (
     <section className="dashboard-view" aria-labelledby="sisab-perfil-titulo">
@@ -35,16 +35,16 @@ export function PerfilSisab({ indicadores, tipo }: { indicadores: IndicadoresPro
           )}
         </section>
         <section className="bloco sisab-bloco" aria-labelledby="sisab-agravos-titulo">
-          <div className="bloco-topo"><h3 id="sisab-agravos-titulo">Top 10 agravos (CID/CIAP)</h3></div>
-          {agravos.length === 0 ? <p className="vazio">Nenhum dado CID/CIAP disponível para o tipo de produção e os filtros selecionados.</p> : (
-            <div className="sisab-perfil-grafico" role="group" aria-label="Ranking de agravos CID e CIAP">
+          <div className="bloco-topo"><h3 id="sisab-agravos-titulo">Top 10 categorias</h3></div>
+          {categorias.length === 0 ? <p className="vazio">Nenhuma categoria disponível para o tipo de produção e os filtros selecionados.</p> : (
+            <div className="sisab-perfil-grafico" role="group" aria-label={`Dez principais categorias de ${tipo}`}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={agravos} layout="vertical" margin={{ top: 8, right: 16, bottom: 8, left: 8 }}>
+                <BarChart data={categorias} layout="vertical" margin={{ top: 8, right: 16, bottom: 8, left: 8 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                   <XAxis type="number" tickFormatter={(valor: number) => valor.toLocaleString("pt-BR")} />
                   <YAxis type="category" dataKey="nome" width={90} />
                   <Tooltip formatter={(valor: number) => valor.toLocaleString("pt-BR")} />
-                  <Bar dataKey="valor" name="Atendimentos" fill="var(--chart-category)" />
+                  <Bar dataKey="valor" name="Produção" fill="var(--chart-category)" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
